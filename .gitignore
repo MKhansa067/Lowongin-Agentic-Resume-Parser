@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.cache/
+.huggingface/
+huggingface/
+*.safetensors
+
+# Local/private CV files
+assets/demo/*.pdf
+assets/demo/*.png
+assets/demo/*.jpg
+assets/demo/*.jpeg
+
+# Runtime logs
+*.log
+*.err
+.agents
+.claude
+.streamlit
+AGENTS.md
+DESIGN.md
+SYSTEM.md

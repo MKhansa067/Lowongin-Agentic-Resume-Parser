@@ -1,0 +1,121 @@
+cv_id,role,skill,gold_label
+cv-001,Frontend Developer,HTML,1
+cv-001,Frontend Developer,CSS,1
+cv-001,Frontend Developer,JavaScript,1
+cv-001,Frontend Developer,React,1
+cv-001,Frontend Developer,Testing,1
+cv-001,Frontend Developer,Accessibility,0
+cv-002,Frontend Developer,HTML,1
+cv-002,Frontend Developer,CSS,1
+cv-002,Frontend Developer,JavaScript,1
+cv-002,Frontend Developer,React,0
+cv-002,Frontend Developer,Testing,0
+cv-002,Frontend Developer,Accessibility,1
+cv-003,Frontend Developer,HTML,1
+cv-003,Frontend Developer,CSS,1
+cv-003,Frontend Developer,JavaScript,1
+cv-003,Frontend Developer,React,1
+cv-003,Frontend Developer,Testing,1
+cv-003,Frontend Developer,Accessibility,1
+cv-004,Frontend Developer,HTML,1
+cv-004,Frontend Developer,CSS,1
+cv-004,Frontend Developer,JavaScript,1
+cv-004,Frontend Developer,React,0
+cv-004,Frontend Developer,Testing,0
+cv-004,Frontend Developer,Accessibility,0
+cv-005,Frontend Developer,HTML,1
+cv-005,Frontend Developer,CSS,1
+cv-005,Frontend Developer,JavaScript,0
+cv-005,Frontend Developer,React,1
+cv-005,Frontend Developer,Testing,1
+cv-005,Frontend Developer,Accessibility,1
+cv-006,UI/UX Designer,Figma,1
+cv-006,UI/UX Designer,Wireframing,1
+cv-006,UI/UX Designer,Prototyping,1
+cv-006,UI/UX Designer,User Research,1
+cv-006,UI/UX Designer,Usability Testing,1
+cv-006,UI/UX Designer,Excel,0
+cv-007,UI/UX Designer,Figma,1
+cv-007,UI/UX Designer,Wireframing,1
+cv-007,UI/UX Designer,Prototyping,1
+cv-007,UI/UX Designer,User Research,1
+cv-007,UI/UX Designer,Usability Testing,0
+cv-007,UI/UX Designer,Excel,0
+cv-008,UI/UX Designer,Figma,0
+cv-008,UI/UX Designer,Wireframing,1
+cv-008,UI/UX Designer,Prototyping,1
+cv-008,UI/UX Designer,User Research,1
+cv-008,UI/UX Designer,Usability Testing,1
+cv-008,UI/UX Designer,Excel,0
+cv-009,UI/UX Designer,Figma,1
+cv-009,UI/UX Designer,Wireframing,1
+cv-009,UI/UX Designer,Prototyping,1
+cv-009,UI/UX Designer,User Research,0
+cv-009,UI/UX Designer,Usability Testing,0
+cv-009,UI/UX Designer,Excel,0
+cv-010,UI/UX Designer,Figma,1
+cv-010,UI/UX Designer,Wireframing,1
+cv-010,UI/UX Designer,Prototyping,1
+cv-010,UI/UX Designer,User Research,1
+cv-010,UI/UX Designer,Usability Testing,1
+cv-010,UI/UX Designer,Excel,0
+cv-011,Data Analyst,Excel,1
+cv-011,Data Analyst,SQL,1
+cv-011,Data Analyst,Python,1
+cv-011,Data Analyst,Statistics,1
+cv-011,Data Analyst,Data Visualization,1
+cv-011,Data Analyst,Tableau,0
+cv-012,Data Analyst,Excel,1
+cv-012,Data Analyst,SQL,1
+cv-012,Data Analyst,Python,1
+cv-012,Data Analyst,Statistics,0
+cv-012,Data Analyst,Data Visualization,1
+cv-012,Data Analyst,Tableau,0
+cv-013,Data Analyst,Excel,1
+cv-013,Data Analyst,SQL,1
+cv-013,Data Analyst,Python,0
+cv-013,Data Analyst,Statistics,1
+cv-013,Data Analyst,Data Visualization,0
+cv-013,Data Analyst,Tableau,1
+cv-014,Data Analyst,Excel,1
+cv-014,Data Analyst,SQL,0
+cv-014,Data Analyst,Python,1
+cv-014,Data Analyst,Statistics,0
+cv-014,Data Analyst,Data Visualization,1
+cv-014,Data Analyst,Tableau,0
+cv-015,Data Analyst,Excel,0
+cv-015,Data Analyst,SQL,1
+cv-015,Data Analyst,Python,1
+cv-015,Data Analyst,Statistics,1
+cv-015,Data Analyst,Data Visualization,1
+cv-015,Data Analyst,Tableau,1
+cv-016,Backend Developer,Python,1
+cv-016,Backend Developer,SQL,1
+cv-016,Backend Developer,REST API,1
+cv-016,Backend Developer,Git,1
+cv-016,Backend Developer,Testing,1
+cv-016,Backend Developer,Docker,1
+cv-017,Backend Developer,Python,1
+cv-017,Backend Developer,SQL,1
+cv-017,Backend Developer,REST API,1
+cv-017,Backend Developer,Git,1
+cv-017,Backend Developer,Testing,0
+cv-017,Backend Developer,Docker,0
+cv-018,Backend Developer,Python,1
+cv-018,Backend Developer,SQL,1
+cv-018,Backend Developer,REST API,1
+cv-018,Backend Developer,Git,0
+cv-018,Backend Developer,Testing,1
+cv-018,Backend Developer,Docker,1
+cv-019,Backend Developer,Python,1
+cv-019,Backend Developer,SQL,1
+cv-019,Backend Developer,REST API,0
+cv-019,Backend Developer,Git,1
+cv-019,Backend Developer,Testing,0
+cv-019,Backend Developer,Docker,0
+cv-020,Backend Developer,Python,1
+cv-020,Backend Developer,SQL,1
+cv-020,Backend Developer,REST API,1
+cv-020,Backend Developer,Git,1
+cv-020,Backend Developer,Testing,1
+cv-020,Backend Developer,Docker,1
