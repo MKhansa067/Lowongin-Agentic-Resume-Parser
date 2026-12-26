@@ -1,4 +1,5 @@
 import app
+import evaluate
 
 assert round(app.cosine_similarity([1.0, 0.0], [1.0, 0.0]), 5) == 1.0
 assert app.semantic_status() in {"pretrained embedding + rule-based evidence", "rule-based fallback"}
@@ -11,6 +12,8 @@ assert result["score"] == 50
 assert result["matched"] == ["HTML", "CSS", "JavaScript"]
 assert "React" in result["gaps"]
 assert app.find_skills("SQL, Python, and Docker") == ["SQL", "Python", "Docker"]
+assert evaluate.parse_gemini_review('{"recommendation":[{"cv_id":"cv-01","category":"prioritas_utama","reason":"Bukti skill lengkap."}]}')["recommendation"][0]["cv_id"] == "cv-01"
+assert evaluate.parse_gemini_review('```json\n{"recommendation":[]}\n```') == {"recommendation": []}
 
 custom_roles = {**app.DEFAULT_ROLE_DATA, "QA Engineer": {"category": "Quality", "levels": ["Junior"], "skills": ["Python", "Playwright"]}}
 custom = app.score_cv("Python Playwright", "QA Engineer", "Junior", "custom.txt", custom_roles)

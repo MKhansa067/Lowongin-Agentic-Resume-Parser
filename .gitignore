@@ -8,6 +8,16 @@ huggingface/
 # Runtime logs
 *.log
 *.err
+
+# Streamlit secrets and local environment
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+# Temporary demo files
+assets/demo/~$*
+assets/demo/*.tmp
 .agents/
 .claude/
 AGENTS.md

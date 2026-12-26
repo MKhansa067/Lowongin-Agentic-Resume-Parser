@@ -84,17 +84,57 @@ def build_reviewer_prompt(ranking: pd.DataFrame, predictions: pd.DataFrame, role
     return json.dumps({"role_target": role, "candidates": candidates, "instruction": "Return JSON only. Categories: prioritas_utama, layak_dipertimbangkan, perlu_review_manusia, belum_cocok. Use only supplied evidence. Never use sensitive attributes. This is recommendation, not hiring decision."}, ensure_ascii=False, indent=2)
 
 
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "recommendation": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "cv_id": {"type": "string"},
+                    "category": {"type": "string", "enum": ["prioritas_utama", "layak_dipertimbangkan", "perlu_review_manusia", "belum_cocok"]},
+                    "reason": {"type": "string"},
+                },
+                "required": ["cv_id", "category", "reason"],
+            },
+        },
+    },
+    "required": ["recommendation"],
+}
+
+
+def parse_gemini_review(text: str) -> dict[str, Any]:
+    """Parse JSON response, including markdown-fenced JSON from older models."""
+    cleaned = text.strip()
+    fenced = re.search(r"```(?:json)?\s*(.*?)\s*```", cleaned, flags=re.IGNORECASE | re.DOTALL)
+    if fenced:
+        cleaned = fenced.group(1)
+    try:
+        result = json.loads(cleaned)
+    except json.JSONDecodeError as exc:
+        raise ValueError("Output Gemini bukan JSON valid.") from exc
+    if not isinstance(result, dict) or not isinstance(result.get("recommendation"), list):
+        raise ValueError("Output Gemini tidak sesuai schema recommendation.")
+    for item in result["recommendation"]:
+        if not isinstance(item, dict) or not {"cv_id", "category", "reason"}.issubset(item):
+            raise ValueError("Item recommendation Gemini tidak sesuai schema.")
+    return result
+
+
 def review_with_gemini(prompt: str) -> dict[str, Any]:
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY belum tersedia; reviewer Gemini dilewati.")
     from google import genai
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt, config={"response_mime_type": "application/json"})
-    result = json.loads(response.text)
-    if not isinstance(result, dict) or "recommendation" not in result:
-        raise ValueError("Output Gemini tidak sesuai schema recommendation.")
-    return result
+    response = client.models.generate_content(
+        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        contents=prompt,
+        config={"response_mime_type": "application/json", "response_schema": REVIEW_SCHEMA},
+    )
+    return parse_gemini_review(response.text or "")
+
 
 
 if __name__ == "__main__":
