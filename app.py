@@ -199,7 +199,7 @@ def render_sidebar() -> None:
         st.markdown('<div class="privacy">Privasi terjaga: teks CV hanya diproses di sesi ini dan tidak disimpan permanen.</div>', unsafe_allow_html=True)
         st.space("medium")
         st.caption("Sesi aktif")
-        st.caption("Profil demo · Mahasiswa Informatika")
+        st.caption("Demo")
 
 
 def render_score(result: dict[str, Any]) -> None:
