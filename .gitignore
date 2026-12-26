@@ -13,3 +13,8 @@ huggingface/
 AGENTS.md
 DESIGN.md
 SYSTEM.md
+
+# Private local project references
+.agents/skills/
+.claude/skills/
+Lowongin_Design.figcraft

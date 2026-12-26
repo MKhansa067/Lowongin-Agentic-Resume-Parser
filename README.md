@@ -34,10 +34,29 @@ CV PDF/gambar/teks
 
 Semantic matching tidak membuat bukti baru. Evidence hanya berasal dari baris CV yang memuat skill secara eksplisit. Skill yang hanya cocok secara semantic diberi keterangan bahwa bukti eksplisit belum ditemukan.
 
+## Evaluasi Colab
+
+Notebook `notebooks/evaluasi_lowongin.ipynb` menguji 10 CV sintetis dengan tiga metode:
+
+- rule-based;
+- pretrained embedding `paraphrase-multilingual-MiniLM-L12-v2`;
+- hybrid rule + embedding.
+
+Pasang dependency evaluasi:
+
+```powershell
+py -m pip install -r requirements-evaluation.txt
+py evaluate.py
+```
+
+Output tersimpan di `assets/evaluation/`. Model pretrained diunduh saat pertama kali dijalankan. Jika model belum tersedia atau jaringan gagal, evaluator berhenti dan tidak membuat metrik palsu.
+
+Setelah ranking hybrid, notebook dapat memanggil Gemini sebagai reviewer terakhir. Simpan `GEMINI_API_KEY` di Colab Secrets. Gemini menerima evidence dan skill gap, mengembalikan rekomendasi terstruktur, bukan keputusan perekrutan. Tanpa API key, evaluasi lokal tetap berjalan.
+
 ## Verifikasi
 
 ```powershell
-py -m py_compile app.py self_check.py
+py -m py_compile app.py evaluate.py self_check.py
 py self_check.py
 ```
 
